@@ -22,10 +22,10 @@ import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTE
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
-// Echoes of Ember （时痕对决） — entry pre-flight, written for this entry.
+// FOLD （折纸空间） — entry pre-flight, written for this entry.
 // Before anything is copied, confirm the four screenshots exist and respect the
 // 256 KiB cap, so a local run fails loudly here instead of at the gate.
-const ENTRY_SHOTS = ['01-title.png', '02-table.png', '03-combat.png', '04-victory.png'];
+const ENTRY_SHOTS = ['01-title.png', '02-fold.png', '03-chain.png', '04-victory.png'];
 const SHOT_BYTE_CAP = 262144;
 for (const shot of ENTRY_SHOTS) {
   const shotPath = join(here, 'screenshots', shot);

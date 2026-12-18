@@ -4,7 +4,7 @@
 [![rank](https://make.fun/badge/best-card-game-20261218-0000/chen9834/echoes-of-ember/rank.svg)](https://make.fun/bounty/best-card-game-20261218-0000/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-card-game-20261218-0000)
 [![reward](https://make.fun/badge/best-card-game-20261218-0000/chen9834/echoes-of-ember/reward.svg)](https://make.fun/bounty/best-card-game-20261218-0000?utm_source=github&utm_medium=readme&utm_campaign=best-card-game-20261218-0000)
 
-**Echoes of Ember （时痕对决）** — a card duel built on one new rule: every card you play leaves an *echo* on your timeline ribbon, and at the start of your next turn your echoes replay automatically, left to right, at half strength. You don't just play this turn — you compose tomorrow's volley today. Anchor an echo to lock it into every turn, Shatter all echoes for burst damage, Mute your rival's echoes, or steal their strongest echo with Borrowed Echo. 24 cards across 5 elements, an AI rival that conducts its own echoes, three difficulties, full keyboard play, and synthesized sound — in one self-contained HTML file that runs offline.
+**FOLD （折纸空间）** — a card game where the board itself is a sheet of paper you fold. Play a fold-line card and one side of the paper flips over in 3D, permanently imprinting its tiles onto the other side: number + number adds, number × multiplier multiplies, fire + water bursts into steam. Fold a big enough number into the golden seal before your folds run out. Six handcrafted levels, fold previews with gold trajectory arcs, pins and scissors for the tricky sheets, synthesized paper-and-stamp sound — in one self-contained HTML file that runs offline.
 
 ## Run it
 
