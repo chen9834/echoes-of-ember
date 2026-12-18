@@ -15,6 +15,10 @@
   an ANCHOR locks them in place. SHATTER cards detonate your echoes for
   burst damage, MUTE cards silence the rival's echoes, CRESCENDO cards
   amplify the next replay, and BORROWED ECHO steals a rival echo.
+  Deeper conductors: TWIN RESONANCE leaves an echo that replays twice,
+  EVERGREEN ECHO grows +1 per replay while anchored, and SHIELDFORGE
+  converts banked shield into a damage echo. A 27-card codex gallery
+  (title screen and pause menu) lists the whole pool by role.
 
   So every turn you fight the present while composing next turn's
   automatic volley — conducting your own past plays like a score.
@@ -79,11 +83,11 @@
     box-shadow:0 3px 8px rgba(0,0,0,.55); display:flex; align-items:center; justify-content:center; font-size:15px; color:var(--gold);}
   .cardback:first-child{margin-left:0;}
   /* ---------- THE ECHO TIMELINE RIBBON ---------- */
-  .ribbonWrap{padding:2px 22px 0; z-index:4;}
-  .ribbonLabel{font-size:10.5px; letter-spacing:2.5px; color:var(--gold); opacity:.95;}
+  .ribbonWrap{padding:5px 22px 0; z-index:4;}
+  .ribbonLabel{font-size:10.5px; letter-spacing:2.5px; color:var(--gold); opacity:.95; position:relative; z-index:6; text-shadow:0 1px 3px #000, 0 0 8px rgba(0,0,0,.8);}
   .ribbonLabel .sub{color:var(--ink-dim); letter-spacing:.5px; font-size:10.5px;}
   .ribbon{
-    margin-top:2px; min-height:60px; border-radius:12px; position:relative; display:flex; align-items:center; gap:8px; padding:6px 12px;
+    margin-top:10px; min-height:58px; border-radius:12px; position:relative; display:flex; align-items:center; gap:8px; padding:6px 12px;
     background:linear-gradient(180deg, rgba(70,45,110,.4), rgba(25,15,45,.65));
     border:1px solid rgba(185,140,255,.45); box-shadow:inset 0 0 24px rgba(90,50,160,.35), 0 2px 10px rgba(0,0,0,.4);
   }
@@ -110,14 +114,14 @@
   .echo .lock{position:absolute; top:-8px; right:-8px; font-size:13px; background:#2c1c4d; border:1.5px solid var(--gold); border-radius:50%; width:20px; height:20px; line-height:17px;}
   .echo.muted{filter:grayscale(.9) brightness(.6);}
   .echo .muteic{position:absolute; top:-8px; left:-8px; font-size:12px; background:#222; border:1.5px solid #888; border-radius:50%; width:20px; height:20px; line-height:17px;}
-  .echo.firing{transform:scale(1.28) translateY(-8px); opacity:1; border-style:solid; border-color:#fff; box-shadow:0 0 26px rgba(255,230,160,.95); z-index:3;}
+  .echo.firing{transform:scale(1.2) translateY(-3px); opacity:1; border-style:solid; border-color:#fff; box-shadow:0 0 26px rgba(255,230,160,.95); z-index:3;}
   .echo.fading{opacity:0; transform:translateY(-16px) scale(.7);}
   .echo.born{animation:echoBorn .45s ease backwards;}
   @keyframes echoBorn{0%{transform:translateY(14px) scale(.6); opacity:0;}100%{transform:none; opacity:.82;}}
   .ribbon .ampTag{font-size:11px; color:#ffd98a; font-weight:bold; position:relative; margin-left:4px;}
   /* ---------- center stage ---------- */
-  #stage{flex:1; position:relative; display:flex; align-items:center; justify-content:center; z-index:3; min-height:96px;}
-  #playedZone{display:flex; gap:16px; align-items:center; margin-top:14px;}
+  #stage{flex:1; position:relative; display:flex; align-items:center; justify-content:center; z-index:3; min-height:100px;}
+  #playedZone{display:flex; gap:16px; align-items:center; margin-top:88px;}
   #vsBadge{font-size:24px; font-weight:bold; color:var(--gold); text-shadow:0 0 16px rgba(255,150,60,.7); letter-spacing:2px; text-align:center;}
   #vsBadge small{display:block; font-size:11px; color:var(--ink-dim); letter-spacing:1px; margin-top:4px;}
   #turnBanner{position:absolute; top:2px; left:50%; transform:translateX(-50%); font-size:14px; letter-spacing:2px; white-space:nowrap;
@@ -158,14 +162,14 @@
   .card.deal{animation:deal .4s ease backwards;}
   @keyframes deal{0%{transform:translateY(44px) rotate(6deg); opacity:0;}100%{transform:none; opacity:1;}}
   /* ---------- player area ---------- */
-  #playerArea{padding:0 22px 6px; z-index:4;}
-  #handRow{display:flex; justify-content:center; gap:11px; min-height:166px; align-items:flex-end;}
-  #controls{display:flex; justify-content:center; gap:12px; margin-top:5px; align-items:center;}
+  #playerArea{padding:0 22px 2px; z-index:4;}
+  #handRow{display:flex; justify-content:center; gap:11px; min-height:160px; align-items:flex-end;}
+  #controls{display:flex; justify-content:center; gap:12px; margin-top:2px; align-items:center;}
   .bigbtn{background:linear-gradient(180deg,#e8a13c,#b8641d); color:#2a1400; border:2px solid #ffd98a; border-radius:10px;
     padding:7px 24px; font-size:15.5px; font-weight:bold; cursor:pointer; font-family:inherit; letter-spacing:1px; box-shadow:0 4px 14px rgba(0,0,0,.5);}
   .bigbtn:hover{filter:brightness(1.12);}
   .bigbtn:disabled{filter:grayscale(.7) brightness(.6); cursor:default;}
-  .hintline{text-align:center; font-size:11.5px; color:var(--ink-dim); margin-top:6px;}
+  .hintline{text-align:center; font-size:11.5px; color:var(--ink-dim); margin-top:3px;}
   /* ---------- fx ---------- */
   .floater{position:fixed; font-weight:bold; pointer-events:none; z-index:40; text-shadow:0 2px 5px #000; animation:floatUp 1.2s ease-out forwards; white-space:nowrap;}
   @keyframes floatUp{0%{transform:translateY(0) scale(.7); opacity:0;}15%{opacity:1; transform:translateY(-12px) scale(1.15);}100%{transform:translateY(-76px) scale(1); opacity:0;}}
@@ -201,6 +205,33 @@
   .ghostbtn{background:transparent; color:var(--ink); border:1px solid var(--panel-edge); border-radius:10px; padding:9px 19px; font-size:15px; cursor:pointer; font-family:inherit;}
   .ghostbtn:hover{border-color:var(--gold);}
   .suitkey{display:flex; gap:13px; justify-content:center; font-size:12px; color:var(--ink-dim); margin-top:10px; flex-wrap:wrap;}
+  /* ---------- title hero: fanned ghost echoes ---------- */
+  .heroFan{position:relative; height:126px; margin:0 0 2px;}
+  .heroFan .heroGlow{position:absolute; left:50%; top:50%; width:340px; height:120px; transform:translate(-50%,-50%);
+    background:radial-gradient(ellipse at center, rgba(255,150,60,.32), rgba(150,90,220,.16) 55%, transparent 72%); border-radius:50%;}
+  .heroFan .thread{position:absolute; left:5%; right:5%; top:58%; height:2px;
+    background:linear-gradient(90deg, transparent, rgba(255,217,138,.75), rgba(185,140,255,.75), transparent);}
+  .ghostCard{position:absolute; left:50%; top:4px; width:76px; height:104px; margin-left:-38px; border-radius:10px;
+    border:1.5px dashed rgba(255,255,255,.55); opacity:.62; text-align:center; padding:9px 4px; color:#fff;
+    box-shadow:0 8px 20px rgba(0,0,0,.55); animation:floaty 3.4s ease-in-out infinite alternate;}
+  .ghostCard .gg{font-size:27px; text-shadow:0 0 12px rgba(255,255,255,.55);}
+  .ghostCard .gn{font-size:9px; margin-top:3px; line-height:1.15; text-shadow:0 1px 2px #000;}
+  .ghostCard .gv{font-size:11px; color:#e6d5ff; margin-top:3px; font-weight:bold;}
+  .ghostCard:nth-child(3){transform:rotate(-17deg) translate(-185px,6px); animation-delay:.2s;}
+  .ghostCard:nth-child(4){transform:rotate(-8deg) translate(-92px,0); animation-delay:.9s;}
+  .ghostCard:nth-child(5){transform:rotate(0deg) translate(0,-4px); opacity:.8; animation-delay:.5s;}
+  .ghostCard:nth-child(6){transform:rotate(8deg) translate(92px,0); animation-delay:1.3s;}
+  .ghostCard:nth-child(7){transform:rotate(17deg) translate(185px,6px); animation-delay:.7s;}
+  @keyframes floaty{from{margin-top:0;}to{margin-top:-7px;}}
+  /* ---------- card codex ---------- */
+  #codexScreen .panel{max-width:920px; width:min(96vw,920px); padding:20px 22px;}
+  .codexGroup{font-size:13px; letter-spacing:3px; color:var(--gold); margin:14px 0 7px; text-align:center;}
+  .codexGroup:first-of-type{margin-top:4px;}
+  .codexGrid{display:flex; flex-wrap:wrap; gap:9px; justify-content:center;}
+  .codexCell{width:88px; height:120px; overflow:hidden; flex:0 0 auto; border-radius:9px;}
+  .codexCell .card{transform:scale(.73); transform-origin:top left; cursor:default;}
+  .codexCell .card:hover{transform:scale(.73);}
+  .echo .reps{position:absolute; bottom:-7px; right:-7px; font-size:10px; font-weight:bold; background:#3d236e; border:1.5px solid #d9b8ff; border-radius:9px; padding:0 5px; line-height:15px;}
 </style>
 </head>
 <body>
@@ -264,6 +295,14 @@
 <!-- title -->
 <div class="overlay" id="titleScreen">
   <div class="panel">
+    <div class="heroFan" aria-hidden="true">
+      <div class="heroGlow"></div><div class="thread"></div>
+      <div class="ghostCard" style="background:linear-gradient(165deg,rgba(18,63,110,.9),rgba(31,111,184,.85))"><div class="gg">💧</div><div class="gn">Tide Spear</div><div class="gv">👻 echo 2</div></div>
+      <div class="ghostCard" style="background:linear-gradient(165deg,rgba(61,35,110,.92),rgba(109,63,196,.86))"><div class="gg">⚡</div><div class="gn">Twin Resonance</div><div class="gv">👻 echo 4 ×2</div></div>
+      <div class="ghostCard" style="background:linear-gradient(165deg,rgba(140,47,18,.92),rgba(196,74,28,.88))"><div class="gg">🔥</div><div class="gn">Pyre Wave</div><div class="gv">👻 echo 5</div></div>
+      <div class="ghostCard" style="background:linear-gradient(165deg,rgba(29,92,46,.9),rgba(47,158,79,.85))"><div class="gg">🌸</div><div class="gn">Evergreen Echo</div><div class="gv">👻 echo 3 🌱</div></div>
+      <div class="ghostCard" style="background:linear-gradient(165deg,rgba(92,69,38,.9),rgba(150,115,63,.86))"><div class="gg">🪨</div><div class="gn">Anchor Sigil</div><div class="gv">⚓ anchored</div></div>
+    </div>
     <h1>ECHOES OF EMBER</h1>
     <div style="letter-spacing:8px; color:var(--ink-dim); margin-bottom:10px;">时 痕 对 决</div>
     <p class="sub">A card duel where <b style="color:#d9b8ff">every play echoes</b>. Cards you play leave ghostly echoes on your timeline ribbon — at the start of your next turn they replay on their own, left to right. Anchor the best ones, shatter them for burst damage, mute your rival's echoes, and conduct your past plays into a crescendo.</p>
@@ -280,11 +319,12 @@
     <div class="btnrow">
       <button class="bigbtn" id="btnStart">▶ Start Duel</button>
       <button class="ghostbtn" id="btnHow">How to play</button>
+      <button class="ghostbtn" id="btnCodex">📖 Card Codex (27)</button>
     </div>
     <div class="suitkey">
       <span><i style="color:var(--fire)">▲</i> Ember</span><span><i style="color:var(--water)">●</i> Tide</span>
       <span><i style="color:var(--storm)">◆</i> Storm</span><span><i style="color:var(--stone)">■</i> Stone</span>
-      <span><i style="color:var(--bloom)">✿</i> Bloom</span><span>⚓ Anchor</span><span>💥 Shatter</span><span>🔇 Mute</span>
+      <span><i style="color:var(--bloom)">✿</i> Bloom</span><span>⚓ Anchor</span><span>💥 Shatter</span><span>🔇 Mute</span><span>🪞 Steal</span><span>⚒ Forge</span>
     </div>
   </div>
 </div>
@@ -302,6 +342,7 @@
       <p><b>Goal:</b> reduce Vex's life to 0 before yours reaches 0.</p>
       <p><b>The Echo Timeline:</b> every card you play leaves an echo on your ribbon (max 6). At the start of your next turn, echoes replay left → right at half strength (rounded up), then fade. Echo values are printed on each card.</p>
       <p><b>⚓ Anchor</b> locks your strongest echo in place — it replays every turn until the duel ends. <b>💥 Shatter</b> detonates all your echoes at once for burst damage. <b>🔇 Mute</b> silences the rival's echoes for a turn. <b>🎵 Crescendo</b> makes your next replay hit harder. <b>🪞 Borrowed Echo</b> steals a rival echo.</p>
+      <p><b>Deeper echo play:</b> <b>Twin Resonance</b> leaves an echo that replays <i>twice</i>. <b>Evergreen Echo</b> grows +1 every replay while anchored. <b>⚒ Shieldforge</b> converts all your shield into a damage echo — bank defense, then forge it into tomorrow's strike. Browse all 27 cards in the 📖 Card Codex.</p>
       <p><b>Ember:</b> refills each turn (3, growing to 6). Cards cost the ember shown in their orange gem. Shields absorb damage before life is touched.</p>
       <p><b>Controls:</b> click a card to play it; <b>1–5</b> select, <b>Enter</b> plays the selected card, <b>Space/E</b> ends your turn, <b>P/Esc</b> pauses.</p>
       <p><b>Ember fatigue:</b> from round 13, both duelists burn for growing damage each turn — no duel lasts forever.</p>
@@ -317,9 +358,20 @@
     <p class="sub">The echoes hold their breath…</p>
     <div class="btnrow">
       <button class="bigbtn" id="btnResume">Resume</button>
+      <button class="ghostbtn" id="btnCodexPause">📖 Card Codex</button>
       <button class="ghostbtn" id="btnRestart">Restart duel</button>
       <button class="ghostbtn" id="btnQuitTitle">Back to title</button>
     </div>
+  </div>
+</div>
+
+<!-- card codex -->
+<div class="overlay hidden" id="codexScreen">
+  <div class="panel">
+    <h2>📖 CARD CODEX</h2>
+    <p class="sub">All 27 cards of Echoes of Ember. The violet badge on each card is its <b style="color:#d9b8ff">echo value</b> — what its ghost replays next turn. Hover a card for its full text.</p>
+    <div id="codexBody"></div>
+    <div class="btnrow" style="margin-top:16px;"><button class="bigbtn" id="btnCodexClose">Close codex</button></div>
   </div>
 </div>
 
@@ -388,11 +440,14 @@ const POOL = [
   ["Anchor Sigil","stone",2,"anchor",5,"rare"], ["Eternal Anchor","storm",3,"anchor",8,"epic"],
   ["Shatter Chorus","fire",3,"shatter",2,"epic"], ["Silence Bloom","bloom",2,"mute",0,"rare"],
   ["Crescendo","storm",2,"amp",3,"rare"], ["Borrowed Echo","water",2,"steal",0,"epic"],
+  ["Twin Resonance","storm",3,"twin",7,"epic"], ["Evergreen Echo","bloom",2,"grow",5,"rare"],
+  ["Shieldforge","stone",2,"forge",0,"epic"],
   ["Phoenix Rebirth","fire",5,"atkheal",8,"legendary",8]
 ];
-const MECH = new Set(["anchor","shatter","mute","amp","steal"]);
+const MECH = new Set(["anchor","shatter","mute","amp","steal","forge"]);
 function echoValueOf(c){ // an echo replays at half strength, rounded up
   const k=c.p[3], v=c.p[4];
+  if(k==="forge") return 0;              // forge echo value = shield converted at play time
   if(MECH.has(k)) return 3;              // mechanic cards leave a residue echo: shield 3
   return Math.max(1, Math.ceil(v/2));
 }
@@ -410,11 +465,15 @@ function cardDesc(c){
     case "mute": return `🔇 Rival's echoes are silenced next turn.`;
     case "amp": return `🎵 Your next echo replay deals +${v} more.`;
     case "steal": return `🪞 Copy rival's strongest echo to your ribbon.`;
+    case "twin": return `Deal ${v} dmg. Echo ${ev} ×2.`;
+    case "grow": return `Deal ${v} dmg. Echo ${ev}, +1 if anchored.`;
+    case "forge": return `⚒ Convert all shield into a damage echo.`;
   } return EL_NAME[el];
 }
 function cardKindLabel(c){
   return {atk:"Strike",shd:"Shield",heal:"Heal",draw:"Draw",surge:"Surge",atkheal:"Strike · Heal",
-    anchor:"⚓ Anchor",shatter:"💥 Shatter",mute:"🔇 Mute",amp:"🎵 Crescendo",steal:"🪞 Steal"}[c.p[3]]||c.p[3];
+    anchor:"⚓ Anchor",shatter:"💥 Shatter",mute:"🔇 Mute",amp:"🎵 Crescendo",steal:"🪞 Steal",
+    twin:"Twin Echo",grow:"Growing Echo",forge:"⚒ Shieldforge"}[c.p[3]]||c.p[3];
 }
 function makeDeck(){
   const bag=[]; POOL.forEach((c,i)=>{ const n=c[5]==="legendary"?1:c[5]==="epic"?2:c[5]==="rare"?2:3; for(let k=0;k<n;k++) bag.push(i); });
@@ -481,7 +540,11 @@ function startGame(diff){
 function clearStage(){ $("playedZone").innerHTML='<div id="vsBadge">⚔ VS ⚔<small>every play echoes tomorrow</small></div>'; }
 
 // ---------- echoes ----------
-function makeEcho(card){ return {card, val:echoValueOf(card), anchored:false, muted:false, born:true}; }
+function makeEcho(card){
+  const v=echoValueOf(card), kind=card.p[3];
+  return {card, val:v, baseVal:v, anchored:false, muted:false, born:true,
+          reps: kind==="twin"?2:1, grow: kind==="grow", forge:false};
+}
 function addEcho(who, card){
   who.echoes.push(makeEcho(card));
   if(who.echoes.length>ECHO_CAP){ // oldest unanchored echo fades to make room
@@ -494,9 +557,12 @@ function fireEcho(who, echo){
   const foe=foeOf(who), [name,el,,kind]=echo.card.p;
   const amp = who.amp||0;
   if(who===G.player) G.stats.echoes++;
+  if(echo.forge){ dealDamage(who, echo.val+amp, `${name} forged echo`); burst(portraitOf(foe), el, 12); return; }
   if(MECH.has(kind)){ gainShield(who, 3+amp, `${name} residue`); return; }
   const v=echo.val+amp;
   if(kind==="atk") dealDamage(who, v, `${name} echo`);
+  else if(kind==="twin"){ dealDamage(who, v, `${name} echo`); if(!G.over) dealDamage(who, echo.val, `${name} echo (twin)`); }
+  else if(kind==="grow") dealDamage(who, v, `${name} echo`);
   else if(kind==="shd") gainShield(who, v, `${name} echo`);
   else if(kind==="heal") gainHeal(who, v, `${name} echo`);
   else if(kind==="draw"){ drawCard(who); SFX.draw(); log(`<span class="echoLog">👻 ${name} echo: ${who.name} draws a card.</span>`); }
@@ -509,7 +575,7 @@ function replayEchoes(who, done){
   const list=[...who.echoes];
   if(!list.length){ done(); return; }
   G.phase="replay"; G.busy=true; renderAll();
-  log(`<span class="echoLog">🔁 ${who.name}'s echoes replay…</span>`);
+  log(`<span class="echoLog">🔁 ${who.name==="You"?"Your":who.name+"'s"} echoes replay…</span>`);
   const muted = who.mutedNext; who.mutedNext=false;
   let i=0;
   const step=()=>{
@@ -523,7 +589,8 @@ function replayEchoes(who, done){
     showEchoStage(echo, who);
     setTimeout(()=>{
       if(muted){ echo.muted=true; floater(portraitOf(who),"🔇 silenced","#bbb",19); SFX.mute(); log(`<span class="echoLog">🔇 ${echo.card.p[0]} echo is silenced.</span>`); }
-      else fireEcho(who, echo);
+      else { fireEcho(who, echo);
+        if(echo.anchored && echo.grow && echo.val<echo.baseVal+5){ echo.val++; log(`<span class="echoLog">🌱 ${echo.card.p[0]} echo grows to ${echo.val}.</span>`); } }
       renderAll();
       setTimeout(()=>{ echo.firing=false; if(!echo.anchored) echo.fading=true; renderAll(); setTimeout(step, 240); }, 330);
     }, 340);
@@ -592,8 +659,20 @@ function endGame(won){
 function applyCard(who, card){
   const [name,el,cost,kind,v,,extra]=card.p, foe=foeOf(who);
   who.ember-=cost; who.discard++;
+  let forged=false;
   switch(kind){
     case "atk": dealDamage(who, v, name); break;
+    case "twin": dealDamage(who, v, name); break;
+    case "grow": dealDamage(who, v, name); break;
+    case "forge": {
+      const amt=who.shield;
+      if(amt>0){ who.shield=0; forged=true;
+        who.echoes.push({card, val:amt, baseVal:amt, anchored:false, muted:false, born:true, reps:1, grow:false, forge:true});
+        if(who.echoes.length>ECHO_CAP){ const i=who.echoes.findIndex(e=>!e.anchored); if(i>=0) who.echoes.splice(i,1); }
+        SFX.anchor(); floater(portraitOf(who),"⚒ FORGED","#ffd98a",21);
+        log(`<span class="big">⚒ ${name}: ${who.name} forges ${amt} shield into a damage echo!</span>`); }
+      else gainShield(who, 5, name+" (no shield to forge)");
+      break; }
     case "shd": gainShield(who, v, name); break;
     case "heal": gainHeal(who, v, name); break;
     case "draw": for(let i=0;i<v;i++) drawCard(who); SFX.draw(); log(`${name}: ${who.name} draws ${v} cards.`); break;
@@ -609,7 +688,7 @@ function applyCard(who, card){
       const echoes=[...who.echoes];
       if(!echoes.length){ dealDamage(who, 3, name+" (no echoes)"); break; }
       if(who===G.player) G.stats.shatters++;
-      let total=0; echoes.forEach(e=>{ total+=e.val+v; });
+      let total=0; echoes.forEach(e=>{ total+=e.val*(e.reps||1)+v; });
       SFX.shatter(); wave(portraitOf(foe));
       echoes.forEach(e=>burst(portraitOf(who), e.card.p[1], 8));
       log(`<span class="big">💥 ${name}: ${who.name} shatters ${echoes.length} echo${echoes.length>1?"es":""}!</span>`);
@@ -620,13 +699,13 @@ function applyCard(who, card){
     case "amp": who.amp+=v; SFX.echo(); floater(portraitOf(who),`🎵 +${v} replay`,"#ffd98a",20); log(`<span class="big">🎵 ${name}: ${who.name}'s next echo replay gains +${v}.</span>`); break;
     case "steal": {
       const target=strongestEcho(foe);
-      if(target){ const copy={card:target.card, val:target.val, anchored:false, muted:false, born:true};
+      if(target){ const copy={...target, anchored:false, muted:false, born:true, firing:false, fading:false};
         who.echoes.push(copy); if(who.echoes.length>ECHO_CAP){ const i=who.echoes.findIndex(e=>!e.anchored); if(i>=0) who.echoes.splice(i,1); }
         SFX.echo(); log(`<span class="big">🪞 ${name}: ${who.name} borrows the ${target.card.p[0]} echo!</span>`); }
       else gainShield(who, 4, name+" (nothing to borrow)");
       break; }
   }
-  if(!G.over){ addEcho(who, card); log(`<span class="echoLog">👻 ${name} leaves an echo (${echoValueOf(card)}) on ${who.name}'s timeline.</span>`); }
+  if(!G.over && !forged){ addEcho(who, card); log(`<span class="echoLog">👻 ${name} leaves an echo (${echoValueOf(card)}) on ${who.name}'s timeline.</span>`); }
   if(who===G.player) G.stats.cards++;
   checkEnd();
 }
@@ -644,7 +723,10 @@ function aiScore(who, foe, c){
   const [,,cost,kind,v]=c.p; if(cost>who.ember) return -999;
   let s=0;
   if(kind==="atk"||kind==="atkheal"){ s=v*2; if(v+who.echoes.reduce((a,e)=>a+e.val,0)>=foe.life+foe.shield) s+=60; }
-  else if(kind==="shatter"){ const n=who.echoes.length; s = n>=3? 26+n*4 : n===2? 8 : -5; const tot=who.echoes.reduce((a,e)=>a+e.val+v,0); if(tot>=foe.life+foe.shield) s+=100; }
+  else if(kind==="twin"){ s=v*2+5; if(v+echoValueOf(c)*2>=foe.life+foe.shield) s+=50; }
+  else if(kind==="grow") s=v*2 + (who.echoes.some(e=>e.anchored)?1:4);
+  else if(kind==="forge") s = who.shield>=6? 12+who.shield*1.2 : who.shield>=3? 7 : 2;
+  else if(kind==="shatter"){ const n=who.echoes.length; s = n>=3? 26+n*4 : n===2? 8 : -5; const tot=who.echoes.reduce((a,e)=>a+e.val*(e.reps||1)+v,0); if(tot>=foe.life+foe.shield) s+=100; }
   else if(kind==="anchor"){ const t=strongestEcho(who); s = (t&&!t.anchored&&t.val>=4)? 20 : t&&!t.anchored? 9 : 2; }
   else if(kind==="mute") s = foe.echoes.length>=3? 18 : foe.echoes.length===2? 8 : 1;
   else if(kind==="amp") s = who.echoes.length>=2? 12 : 3;
@@ -682,12 +764,12 @@ function cardEl(c, opts={}){
   d.innerHTML=`<div class="cost">${cost}</div><div class="cname">${name}</div>
     <div class="art">${SUITS[el]}</div><div class="ctype">${EL_NAME[el]} · ${cardKindLabel(c)}</div>
     <div class="cdesc">${cardDesc(c)}</div><div class="cval">${MECH.has(kind)?"✦":v}</div>
-    <div class="echoval">👻 echo ${echoValueOf(c)}</div>`+(opts.key?`<div class="keyhint">${opts.key}</div>`:"");
+    <div class="echoval">${kind==="forge"?"👻 echo = 🛡 shield":kind==="twin"?`👻 echo ${echoValueOf(c)} ×2`:`👻 echo ${echoValueOf(c)}`}</div>`+(opts.key?`<div class="keyhint">${opts.key}</div>`:"");
   return d;
 }
 function showPlayed(c, who){
   const z=$("playedZone"); z.innerHTML="";
-  const el=cardEl(c,{played:true}); el.style.transform=(who==="ai"?"rotate(2deg)":"rotate(-2deg)")+" scale(.62)"; el.style.margin="-30px 0";
+  const el=cardEl(c,{played:true}); el.style.transform=(who==="ai"?"rotate(2deg)":"rotate(-2deg)")+" scale(.62)"; el.style.margin="-12px 0";
   const tag=document.createElement("div");
   tag.style.cssText="text-align:center;font-size:13px;color:var(--ink-dim);margin-top:6px;";
   tag.textContent = who==="ai"?"Vex plays":"You play";
@@ -696,19 +778,19 @@ function showPlayed(c, who){
 function showEchoStage(echo, who){
   const z=$("playedZone"); z.innerHTML="";
   const el=cardEl(echo.card,{played:true});
-  el.style.transform="scale(.62)"; el.style.margin="-30px 0"; el.style.opacity=".88"; el.style.filter="saturate(.75) brightness(1.1)";
+  el.style.transform="scale(.62)"; el.style.margin="-12px 0"; el.style.opacity=".88"; el.style.filter="saturate(.75) brightness(1.1)";
   const tag=document.createElement("div");
   tag.style.cssText="text-align:center;font-size:14px;color:#d9b8ff;margin-top:6px;font-weight:bold;";
-  tag.textContent = `👻 ${who.name}'s echo replays: ${echo.card.p[0]} (${echo.val})`;
+  tag.textContent = who.name==="You" ? `👻 Your echo replays: ${echo.card.p[0]} (${echo.val})` : `👻 ${who.name}'s echo replays: ${echo.card.p[0]} (${echo.val})`;
   const wrap=document.createElement("div"); wrap.appendChild(el); wrap.appendChild(tag); z.appendChild(wrap);
 }
 function echoEl(echo){
   const [name,el,,kind]=echo.card.p;
   const d=document.createElement("div");
   d.className=`echo el-${el}`+(echo.anchored?" anchored":"")+(echo.muted?" muted":"")+(echo.firing?" firing":"")+(echo.fading?" fading":"")+(echo.born?" born":"");
-  d.title=`${name} echo — replays for ${echo.val}${echo.anchored?" · anchored (replays every turn)":""}`;
-  d.innerHTML=`<div class="eglyph">${GLYPH[el]}</div><div class="ename">${name}</div><div class="eval">${echo.val}</div><div class="ekind">${kind==="atk"?"dmg":kind==="shd"?"shield":kind==="heal"?"heal":MECH.has(kind)?"shield":kind}</div>`
-    +(echo.anchored?'<div class="lock">⚓</div>':"")+(echo.muted?'<div class="muteic">🔇</div>':"");
+  d.title=`${name} echo — replays for ${echo.val}${echo.reps>1?" twice":""}${echo.anchored?" · anchored (replays every turn)":""}${echo.grow?" · grows +1 per replay while anchored":""}${echo.forge?" · forged from shield":""}`;
+  d.innerHTML=`<div class="eglyph">${GLYPH[el]}</div><div class="ename">${name}</div><div class="eval">${echo.val}</div><div class="ekind">${echo.forge||kind==="atk"||kind==="twin"||kind==="grow"?"dmg":kind==="shd"?"shield":kind==="heal"?"heal":MECH.has(kind)?"shield":kind}</div>`
+    +(echo.anchored?'<div class="lock">⚓</div>':"")+(echo.muted?'<div class="muteic">🔇</div>':"")+((echo.reps||1)>1?'<div class="reps">×2</div>':"");
   echo.born=false;
   return d;
 }
@@ -791,7 +873,7 @@ function stageBase(){
   startGame("normal");
   G.round=3; G.player.life=24; G.ai.life=21; G.player.shield=4; G.ai.shield=0;
   G.player.ember=5; G.ai.ember=4; G.phase="player"; G.busy=false;
-  G.player.hand=["Pyre Wave","Anchor Sigil","Tide Spear","Renewal Rain","Shatter Chorus"].map(cardByName);
+  G.player.hand=["Pyre Wave","Anchor Sigil","Twin Resonance","Renewal Rain","Shatter Chorus"].map(cardByName);
   G.ai.hand=["Storm Bolt","Ember Ward","Thorn Volley","Crescendo"].map(cardByName);
   G.player.echoes=[makeEcho(cardByName("Flame Lash")), makeEcho(cardByName("Ember Ward"))];
   const ae=makeEcho(cardByName("Storm Bolt")); ae.anchored=true; G.ai.echoes=[ae];
@@ -824,12 +906,40 @@ function setupShot(name){
   }
 }
 
+// ---------- card codex ----------
+const CODEX_GROUPS = [
+  ["⚔ STRIKES", ["atk","atkheal","twin","grow"]],
+  ["🛡 SHIELDS", ["shd"]],
+  ["❤ HEALING · DRAW · SURGE", ["heal","draw","surge"]],
+  ["🎼 TIMELINE CONDUCTORS", ["anchor","shatter","mute","amp","steal","forge"]]
+];
+function buildCodex(){
+  const body=$("codexBody"); body.innerHTML="";
+  CODEX_GROUPS.forEach(([title,kinds])=>{
+    const cards=POOL.filter(p=>kinds.includes(p[3]));
+    if(!cards.length) return;
+    const h=document.createElement("div"); h.className="codexGroup"; h.textContent=`${title} (${cards.length})`; body.appendChild(h);
+    const grid=document.createElement("div"); grid.className="codexGrid";
+    cards.forEach(p=>{
+      const cell=document.createElement("div"); cell.className="codexCell";
+      const el=cardEl({p}); el.tabIndex=-1; el.title=`${p[0]} — ${cardDesc({p})}`;
+      cell.appendChild(el); grid.appendChild(cell);
+    });
+    body.appendChild(grid);
+  });
+}
+function openCodex(){ buildCodex(); $("codexScreen").classList.remove("hidden"); SFX.click(); }
+function closeCodex(){ $("codexScreen").classList.add("hidden"); SFX.click(); }
+
 // ---------- input ----------
 $("btnEndTurn").addEventListener("click",endPlayerTurn);
 $("btnStart").addEventListener("click",()=>{ SFX.click(); startGame(difficulty); });
 $("btnRematch").addEventListener("click",()=>{ SFX.click(); startGame(difficulty); });
 $("btnEndTitle").addEventListener("click",()=>{ $("endScreen").classList.add("hidden"); $("titleScreen").classList.remove("hidden"); });
 $("btnHow").addEventListener("click",()=>$("helpScreen").classList.remove("hidden"));
+$("btnCodex").addEventListener("click",openCodex);
+$("btnCodexPause").addEventListener("click",openCodex);
+$("btnCodexClose").addEventListener("click",closeCodex);
 $("btnHelp").addEventListener("click",()=>$("helpScreen").classList.remove("hidden"));
 $("btnHelpClose").addEventListener("click",()=>$("helpScreen").classList.add("hidden"));
 $("btnPause").addEventListener("click",()=>{ if(G&&!G.over) $("pauseScreen").classList.remove("hidden"); });
@@ -845,7 +955,9 @@ $("diffRow").addEventListener("click",e=>{
 document.addEventListener("keydown",e=>{
   const helpOpen=!$("helpScreen").classList.contains("hidden");
   const pauseOpen=!$("pauseScreen").classList.contains("hidden");
-  if(e.key==="Escape"){ if(helpOpen) $("helpScreen").classList.add("hidden"); else if(pauseOpen) $("pauseScreen").classList.add("hidden"); else if(G&&!G.over) $("pauseScreen").classList.remove("hidden"); return; }
+  const codexOpen=!$("codexScreen").classList.contains("hidden");
+  if(e.key==="Escape"){ if(codexOpen) closeCodex(); else if(helpOpen) $("helpScreen").classList.add("hidden"); else if(pauseOpen) $("pauseScreen").classList.add("hidden"); else if(G&&!G.over) $("pauseScreen").classList.remove("hidden"); return; }
+  if(codexOpen) return;
   if(!G||G.over||G.phase!=="player"||helpOpen||pauseOpen){ if((e.key==="p"||e.key==="P")&&pauseOpen) $("pauseScreen").classList.add("hidden"); return; }
   if(e.key>="1"&&e.key<="5"){ const i=+e.key-1; if(G.player.hand[i]){ G.selected=i; SFX.click(); renderAll(); } }
   else if(e.key==="Enter"){ e.preventDefault(); if(G.selected>=0) playPlayerCard(G.selected); else if(G.player.hand.length){ G.selected=0; renderAll(); } }
@@ -856,7 +968,7 @@ document.addEventListener("keydown",e=>{
   else if(e.key==="ArrowLeft"){ G.selected=Math.max(0,G.selected-1); renderAll(); }
 });
 // small automation/debug hook (used by screenshot tooling; harmless in play)
-window.__game = { start:(d)=>startGame(d), state:()=>G, play:(i)=>playPlayerCard(i), endTurn:()=>endPlayerTurn(),
+window.__game = { start:(d)=>startGame(d), state:()=>G, play:(i)=>playPlayerCard(i), endTurn:()=>endPlayerTurn(), codex:()=>openCodex(), poolSize:()=>POOL.length,
   playBest:()=>{ if(!G||G.phase!=="player"||G.busy) return false;
     let best=-1,bv=-1; G.player.hand.forEach((c,i)=>{ if(c.p[2]<=G.player.ember){ const s=aiScore(G.player,G.ai,c); if(s>bv){bv=s;best=i;} } });
     if(best<0) return false; playPlayerCard(best); return true; } };
