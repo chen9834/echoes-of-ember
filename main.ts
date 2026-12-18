@@ -22,6 +22,19 @@ import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTE
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
+// Echoes of Ember （时痕对决） — entry pre-flight, written for this entry.
+// Before anything is copied, confirm the four screenshots exist and respect the
+// 256 KiB cap, so a local run fails loudly here instead of at the gate.
+const ENTRY_SHOTS = ['01-title.png', '02-table.png', '03-combat.png', '04-victory.png'];
+const SHOT_BYTE_CAP = 262144;
+for (const shot of ENTRY_SHOTS) {
+  const shotPath = join(here, 'screenshots', shot);
+  if (!existsSync(shotPath)) throw new Error(`missing screenshot screenshots/${shot}`);
+  const shotBytes = lstatSync(shotPath).size;
+  if (shotBytes > SHOT_BYTE_CAP) throw new Error(`screenshots/${shot} is ${shotBytes} bytes, over the ${SHOT_BYTE_CAP} cap`);
+}
+console.log(`Echoes of Ember: ${ENTRY_SHOTS.length} screenshots verified, building dossier…`);
+
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
 mkdirSync(join(out, 'screenshots'), { recursive: true });
